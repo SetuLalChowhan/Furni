@@ -1,0 +1,116 @@
+
+@import "tailwindcss";
+@theme {
+  /* font */
+  /* color */
+
+  --color-custom-primary: #1F1F1F;
+  --color-custom-black: #0B0417;
+
+
+
+  /* breakpoint */
+  --breakpoint-xxs: 390px;
+  --breakpoint-xs: 480px;
+  --breakpoint-sm: 650px;
+  --breakpoint-md: 768px;
+  --breakpoint-xmd: 992px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xlg: 1200px;
+  --breakpoint-xl: 1560px;
+  --breakpoint-xxl: 1920px;
+
+  /* shadow */
+
+  --shadow-custom: 0px 4px 16.2px 2px rgba(0, 0, 0, 0.2);
+
+  /* radius */
+  --radius: 0.5rem;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* letter spacing */
+  --tracking-custom: 10px;
+
+  /* line height */
+
+  --leading-custom: 130%;
+
+  /* blur */
+  --blur-custom: 4px;
+
+  /* animate */
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+:root {
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+}
+
+.section-padding-x {
+  padding-left: 140px;
+  padding-right: 140px;
+}
+
+.hover-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.3s ease-in-out;
+}
+
+.hover-link:hover::after {
+  width: 100%;
+}
+
+.section-padding-y {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+
+@keyframes scrollUp {
+  0% {
+      transform: translateY(0);
+  }
+  100% {
+      transform: translateY(-50%);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+      transform: translateY(-50%);
+  }
+  100% {
+      transform: translateY(0);
+  }
+}
+
+.marqueeSliderUp {
+  animation: scrollUp 45s linear infinite;
+}
+
+.marqueeSliderDown {
+  animation: scrollDown 45s linear infinite;
+}
+
+.slider-container:hover .marqueeSliderUp,
+.slider-container:hover .marqueeSliderDown {
+  animation-play-state: paused;
+}
